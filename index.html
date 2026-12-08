@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-platform="unknown">
 <head>
+  <script>
+    // Runs before first paint so platform-specific CTAs never flash/shift.
+    // Falls back to data-platform="unknown" (show everything) if detection fails.
+    try {
+      var ua = navigator.userAgent || '';
+      var p = 'desktop';
+      if (/Android/i.test(ua)) p = 'android';
+      else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh|MacIntel/.test(ua + ' ' + (navigator.platform || '')) && navigator.maxTouchPoints > 1)) p = 'ios';
+      document.documentElement.setAttribute('data-platform', p);
+    } catch (e) {}
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ganji — AI-Powered Personal Finance Coach | Coming Soon</title>
-  <meta name="description" content="Ganji helps Kenyans track spending, budgets, loans, savings and assets, with optional AI coaching in English and Swahili. Join the early-access waitlist.">
+  <title>ganji — AI-Powered Personal Finance Coach | Now on Android</title>
+  <meta name="description" content="Ganji helps Kenyans track spending, budgets, loans, savings and assets, with optional AI coaching in English and Swahili. Now available on Android. iOS coming soon.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -235,6 +246,25 @@
     }
     .info-dialog::backdrop { background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); }
     button:focus-visible, a:focus-visible { outline: 2px solid #22C55E; outline-offset: 4px; }
+    /* Platform-aware CTAs (html[data-platform] is set in <head> before paint) */
+    .cta-play img { display: block; width: 180px; height: 53px; border-radius: 8px; }
+    .cta-play { display: inline-block; border-radius: 8px; transition: transform 0.2s ease; }
+    .cta-play:hover { transform: translateY(-1px); }
+    .cta-ios-link { color: #22C55E; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; cursor: pointer; padding: 4px 0; text-align: left; }
+    .cta-ios-link:hover { color: #FBBF24; }
+    .btn-ios { background: #FBBF24; color: #1A1A1A; transition: all 0.3s ease; }
+    .btn-ios:hover { transform: translateY(-1px); box-shadow: 0 0 30px -8px rgba(251,191,36,0.5); }
+    .cta-qr { display: none; align-items: center; gap: 12px; }
+    .cta-qr img { width: 96px; height: 96px; border-radius: 8px; background: #fff; display: block; }
+    .cta-qr figcaption { font-size: 0.75rem; color: rgba(255,255,255,0.5); max-width: 7rem; line-height: 1.4; }
+    @media (min-width: 640px) { .cta-qr { display: flex; } }
+    .cta-ios-primary, .lbl-ios { display: none; }
+    html[data-platform="android"] .cta-ios-link, html[data-platform="android"] .cta-qr,
+    html[data-platform="ios"] .cta-play, html[data-platform="ios"] .cta-ios-link, html[data-platform="ios"] .cta-qr,
+    html[data-platform="ios"] .lbl-play { display: none; }
+    html[data-platform="ios"] .cta-ios-primary { display: inline-flex; }
+    html[data-platform="ios"] .lbl-ios { display: inline; }
+    .hero-cta-min { min-height: 53px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .fade-up { opacity: 1; transform: none; }
@@ -285,7 +315,7 @@
           <span class="text-[1.65rem] font-extrabold tracking-tight leading-none">
             <span class="logo-g">g</span><span class="logo-a">a</span><span class="logo-n">n</span><span class="logo-j">j</span><span class="logo-i">i</span>
           </span>
-          <span class="hidden sm:inline-flex items-center text-[10px] font-bold tracking-widest uppercase bg-[#22C55E]/10 text-[#22C55E]/80 px-2.5 py-1 rounded-full badge-pulse">Coming Soon</span>
+          <span class="hidden sm:inline-flex items-center text-[10px] font-bold tracking-widest uppercase bg-[#22C55E]/10 text-[#22C55E]/80 px-2.5 py-1 rounded-full badge-pulse">Now on Android</span>
         </a>
         <div class="hidden md:flex items-center gap-8">
           <a href="#problem" class="text-sm text-white/50 hover:text-white transition-colors duration-200">The Problem</a>
@@ -295,10 +325,7 @@
           <a href="#faq" class="text-sm text-white/50 hover:text-white transition-colors duration-200">FAQ</a>
         </div>
         <div class="hidden md:flex items-center gap-3">
-          <button onclick="openFormModal()" class="btn-cta-nav inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white">
-            <iconify-icon icon="lucide:bell-ring" width="15"></iconify-icon>
-            Join Waitlist
-          </button>
+          <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-cta-nav inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white"><iconify-icon icon="lucide:download" width="15"></iconify-icon><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
         </div>
         <button id="mobileMenuBtn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white/5 transition-colors">
           <iconify-icon icon="lucide:menu" width="22" class="text-white/70"></iconify-icon>
@@ -324,10 +351,7 @@
       <a href="#pricing" class="mobile-link text-2xl font-light text-white/60 hover:text-white transition-colors">Pricing</a>
       <a href="#faq" class="mobile-link text-2xl font-light text-white/60 hover:text-white transition-colors">FAQ</a>
       <div class="pt-6">
-        <button onclick="openFormModal(); closeMobileMenu();" class="btn-primary inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-2xl text-base font-semibold text-white">
-          <iconify-icon icon="lucide:bell-ring" width="20"></iconify-icon>
-          Join the Waitlist
-        </button>
+        <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-primary inline-flex items-center justify-center gap-2 w-full px-6 py-4 rounded-2xl text-base font-semibold text-white"><iconify-icon icon="lucide:download" width="20"></iconify-icon><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
       </div>
     </div>
   </div>
@@ -342,7 +366,7 @@
         <div class="max-w-xl">
           <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] mb-8">
             <span class="w-2 h-2 rounded-full bg-[#FBBF24] animate-pulse"></span>
-            <span class="text-xs font-medium text-white/60 tracking-wide">COMING SOON · BUILDING IN PUBLIC</span>
+            <span class="text-xs font-medium text-white/60 tracking-wide">Now available on Android. iOS coming soon.</span>
           </div>
           <h1 class="font-dm text-4xl sm:text-5xl lg:text-[3.5rem] font-light leading-[1.08] tracking-tight mb-6">
             Your money<br>deserves an
@@ -355,22 +379,30 @@
 
           <!-- Hero CTA -->
           <div id="hero-waitlist" class="mb-6">
-            <div class="flex flex-col sm:flex-row gap-3">
-              <div class="relative flex-1">
-                <div class="waitlist-input flex items-center gap-3 px-4 py-4 rounded-xl text-sm text-white/50"><iconify-icon icon="lucide:bell-ring" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>Get early access updates</div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div class="flex flex-col items-start gap-3">
+                <div class="hero-cta-min flex items-center">
+                  <a class="cta-play" href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click">
+                    <img src="./google-play-badge.svg" width="180" height="53" alt="Get it on Google Play">
+                  </a>
+                  <button type="button" class="cta-ios-primary btn-ios items-center justify-center gap-2 px-7 h-[53px] rounded-xl text-sm font-semibold whitespace-nowrap" data-track="ios_waitlist_open" onclick="openFormModal()">
+                    <iconify-icon icon="lucide:bell-ring" width="18"></iconify-icon>
+                    Join the iOS waitlist
+                  </button>
+                </div>
+                <button type="button" class="cta-ios-link" data-track="ios_waitlist_open" onclick="openFormModal()">On iPhone? Join the iOS waitlist</button>
               </div>
-              <button onclick="openFormModal()" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-semibold text-white whitespace-nowrap shrink-0">
-                <iconify-icon icon="lucide:bell-ring" width="18"></iconify-icon>
-                Join Waitlist
-              </button>
+              <figure class="cta-qr">
+                <img src="./play-qr.svg" width="96" height="96" alt="QR code linking to Ganji on Google Play" loading="lazy">
+                <figcaption>Scan to download on Android</figcaption>
+              </figure>
             </div>
-            <p class="text-[11px] text-white/20 mt-2.5 text-center sm:text-left">Join through a Google Form · Share your details there</p>
           </div>
 
           <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/30">
             <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:shield-check" width="14" class="text-[#22C55E]/60"></iconify-icon> English &amp; Swahili</span>
             <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:lock" width="14" class="text-[#22C55E]/60"></iconify-icon> Optional AI coaching</span>
-            <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:smartphone" width="14" class="text-[#22C55E]/60"></iconify-icon> Android APK at launch</span>
+            <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:smartphone" width="14" class="text-[#22C55E]/60"></iconify-icon> Available on Google Play</span>
           </div>
         </div>
 
@@ -396,8 +428,8 @@
                 <div class="w-14 h-14 rounded-2xl bg-[#22C55E]/10 border border-[#22C55E]/20 flex items-center justify-center mb-3 badge-pulse">
                   <iconify-icon icon="lucide:sparkles" width="24" class="text-[#22C55E]"></iconify-icon>
                 </div>
-                <p class="text-sm font-semibold">Coming Soon</p>
-                <p class="text-[11px] text-white/30 mt-1">Join the waitlist →</p>
+                <p class="text-sm font-semibold">Now on Android</p>
+                <p class="text-[11px] text-white/30 mt-1">iOS coming soon</p>
               </div>
               <div class="absolute inset-0 flex flex-col p-5 pt-10 blur-[2px] brightness-50">
                 <div class="flex justify-between items-center text-[10px] text-white/40 mb-6 px-1">
@@ -738,7 +770,7 @@
           <div class="text-xs font-semibold tracking-widest uppercase text-white/30 mb-4">Free</div>
           <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold whitespace-nowrap">KES 0</span></div>
           <p class="text-sm text-white/30 mb-7 min-h-[2.5rem]">Forever free</p>
-          <button onclick="openFormModal()" class="btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8">Join Waitlist</button>
+          <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8"><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
           <div class="space-y-3">
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>3 AI exchanges for life</div>
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>3 saved budgets</div>
@@ -753,7 +785,7 @@
           <div class="text-xs font-semibold tracking-widest uppercase text-[#22C55E]/70 mb-4">Premium · Monthly</div>
           <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold whitespace-nowrap">KES 300</span></div>
           <p class="text-sm text-white/30 mb-7 min-h-[2.5rem]">Paid monthly</p>
-          <button onclick="openFormModal()" class="btn-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white mb-8"><iconify-icon icon="lucide:bell-ring" width="16"></iconify-icon>Join Waitlist</button>
+          <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-white mb-8"><iconify-icon icon="lucide:download" width="16"></iconify-icon><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
           <div class="space-y-3">
             <div class="flex items-center gap-2.5 text-sm text-white/60"><iconify-icon icon="lucide:check" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>100 AI exchanges/month</div>
             <div class="flex items-center gap-2.5 text-sm text-white/60"><iconify-icon icon="lucide:check" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>Unlimited saved budgets</div>
@@ -768,7 +800,7 @@
           <div class="text-xs font-semibold tracking-widest uppercase text-[#FBBF24]/70 mb-4">Premium · 6 Months</div>
           <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold whitespace-nowrap">KES 1,530</span></div>
           <p class="text-sm text-white/30 mb-7 min-h-[2.5rem]"><s>KES 1,800</s> · Paid every 6 months</p>
-          <button onclick="openFormModal()" class="btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8">Join Waitlist</button>
+          <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8"><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
           <div class="space-y-3">
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#FBBF24] shrink-0"></iconify-icon>100 AI exchanges/month</div>
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#FBBF24] shrink-0"></iconify-icon>Unlimited saved budgets</div>
@@ -783,7 +815,7 @@
           <div class="text-xs font-semibold tracking-widest uppercase text-[#a78bfa]/70 mb-4">Premium · Yearly</div>
           <div class="flex items-baseline gap-1 mb-1"><span class="text-4xl font-bold whitespace-nowrap">KES 2,880</span></div>
           <p class="text-sm text-white/30 mb-7 min-h-[2.5rem]"><s>KES 3,600</s> · Paid yearly</p>
-          <button onclick="openFormModal()" class="btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8">Join Waitlist</button>
+          <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-secondary w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-white/70 mb-8"><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
           <div class="space-y-3">
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#a78bfa] shrink-0"></iconify-icon>100 AI exchanges/month</div>
             <div class="flex items-center gap-2.5 text-sm text-white/50"><iconify-icon icon="lucide:check" width="16" class="text-[#a78bfa] shrink-0"></iconify-icon>Unlimited saved budgets</div>
@@ -808,11 +840,11 @@
       <div class="space-y-3 fade-up">
         <div class="faq-item feature-card rounded-xl overflow-hidden">
           <button class="faq-toggle w-full flex items-center justify-between p-5 text-left" aria-expanded="false"><span class="text-sm font-medium pr-4">When will ganji launch?</span><iconify-icon icon="lucide:plus" width="18" class="faq-icon text-white/30 shrink-0"></iconify-icon></button>
-          <div class="faq-answer px-5 pb-5"><p class="text-sm text-white/40 leading-relaxed">Ganji is preparing for early access. The app&#x27;s core tools are implemented; public AI access, account sign-in and payment acceptance are still being prepared and tested. Join the waitlist for release updates. A launch date has not been announced.</p></div>
+          <div class="faq-answer px-5 pb-5"><p class="text-sm text-white/40 leading-relaxed">Ganji is now available on Android through Google Play. The iOS app is waiting for App Store approval; join the iOS waitlist to hear when it is released.</p></div>
         </div>
         <div class="faq-item feature-card rounded-xl overflow-hidden">
           <button class="faq-toggle w-full flex items-center justify-between p-5 text-left" aria-expanded="false"><span class="text-sm font-medium pr-4">How will I get Ganji?</span><iconify-icon icon="lucide:plus" width="18" class="faq-icon text-white/30 shrink-0"></iconify-icon></button>
-          <div class="faq-answer px-5 pb-5"><p class="text-sm text-white/40 leading-relaxed">The selected launch is a direct Android APK plus a web portal for accounts and payments. The portal does not host your financial records. A Play Store release is not part of the current launch plan because SMS access requires a separate distribution review.</p></div>
+          <div class="faq-answer px-5 pb-5"><p class="text-sm text-white/40 leading-relaxed">On Android, install Ganji from Google Play. On iPhone, join the iOS waitlist and we will let you know when the App Store version is approved. A web portal handles accounts and payments; it does not host your financial records.</p></div>
         </div>
         <div class="faq-item feature-card rounded-xl overflow-hidden">
           <button class="faq-toggle w-full flex items-center justify-between p-5 text-left" aria-expanded="false"><span class="text-sm font-medium pr-4">Is ganji a licensed financial advisor?</span><iconify-icon icon="lucide:plus" width="18" class="faq-icon text-white/30 shrink-0"></iconify-icon></button>
@@ -853,22 +885,27 @@
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#22C55E]/[0.06] blur-[150px] rounded-full pointer-events-none"></div>
     </div>
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center fade-up">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 mb-8"><iconify-icon icon="lucide:bell-ring" width="14" class="text-[#22C55E]"></iconify-icon><span class="text-xs font-semibold text-[#22C55E] tracking-wide">JOIN THE WAITLIST · FREE</span></div>
-      <h2 class="font-dm text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight mb-5">Be among the first to<br><span class="font-semibold">get ganji</span></h2>
-      <p class="text-base text-white/40 leading-relaxed mb-10 max-w-lg mx-auto">We're preparing Ganji for early access. Join the Google Form waitlist to receive release updates.</p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 mb-8"><iconify-icon icon="lucide:smartphone" width="14" class="text-[#22C55E]"></iconify-icon><span class="text-xs font-semibold text-[#22C55E] tracking-wide">NOW ON ANDROID · FREE</span></div>
+      <h2 class="font-dm text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight mb-5">Get <span class="font-semibold">ganji</span><br>on your phone</h2>
+      <p class="text-base text-white/40 leading-relaxed mb-10 max-w-lg mx-auto">Now available on Android. iOS coming soon.</p>
 
-      <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4">
-        <div class="relative flex-1">
-          <div class="waitlist-input flex items-center gap-3 px-4 py-4 rounded-xl text-sm text-white/50"><iconify-icon icon="lucide:bell-ring" width="16" class="text-[#22C55E] shrink-0"></iconify-icon>Get early access updates</div>
+      <div class="flex flex-col items-center gap-3 mb-8">
+        <div class="hero-cta-min flex items-center">
+          <a class="cta-play" href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click">
+            <img src="./google-play-badge.svg" width="180" height="53" alt="Get it on Google Play" loading="lazy">
+          </a>
+          <button type="button" class="cta-ios-primary btn-ios items-center justify-center gap-2 px-7 h-[53px] rounded-xl text-sm font-semibold whitespace-nowrap" data-track="ios_waitlist_open" onclick="openFormModal()">
+            <iconify-icon icon="lucide:bell-ring" width="18"></iconify-icon>
+            Join the iOS waitlist
+          </button>
         </div>
-        <button onclick="openFormModal()" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-semibold text-white whitespace-nowrap shrink-0"><iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>Join</button>
+        <button type="button" class="cta-ios-link" data-track="ios_waitlist_open" onclick="openFormModal()">On iPhone? Join the iOS waitlist</button>
       </div>
-      <p class="text-[11px] text-white/20 mb-8">Opens a Google Form · Share your contact details there</p>
 
       <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/25">
         <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:shield-check" width="14" class="text-[#22C55E]/50"></iconify-icon> English &amp; Swahili</span>
         <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:lock" width="14" class="text-[#22C55E]/50"></iconify-icon> Privacy controls in app</span>
-        <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:smartphone" width="14" class="text-[#22C55E]/50"></iconify-icon> Android APK at launch</span>
+        <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:smartphone" width="14" class="text-[#22C55E]/50"></iconify-icon> Available on Google Play</span>
         <span class="flex items-center gap-1.5"><iconify-icon icon="lucide:trash-2" width="14" class="text-[#22C55E]/50"></iconify-icon> Export &amp; erase local records</span>
       </div>
     </div>
@@ -890,7 +927,7 @@
             <a href="#features" class="block text-sm text-white/40 hover:text-white transition-colors">Features</a>
             <a href="#pricing" class="block text-sm text-white/40 hover:text-white transition-colors">Pricing</a>
             <a href="#who" class="block text-sm text-white/40 hover:text-white transition-colors">Who It's For</a>
-            <button onclick="openFormModal()" class="text-sm text-white/40 hover:text-white transition-colors">Join Waitlist</button>
+            <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta block text-sm text-white/40 hover:text-white transition-colors"><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
           </div>
         </div>
         <div>
@@ -933,7 +970,7 @@
 
   <!-- FLOATING WAITLIST BUTTON -->
   <div id="floatingBtn" class="floating-btn fixed bottom-6 right-4 z-50 md:hidden">
-    <button onclick="openFormModal()" class="btn-cta-nav flex items-center gap-2 pl-4 pr-5 py-3.5 rounded-full text-sm font-semibold text-white shadow-2xl"><iconify-icon icon="lucide:bell-ring" width="18"></iconify-icon>Join Waitlist</button>
+    <a href="https://play.google.com/store/apps/details?id=com.zenitylmt.ganji" target="_blank" rel="noopener" data-track="play_store_click" class="app-cta btn-cta-nav flex items-center gap-2 pl-4 pr-5 py-3.5 rounded-full text-sm font-semibold text-white shadow-2xl"><iconify-icon icon="lucide:download" width="18"></iconify-icon><span class="lbl-play">Get on Google Play</span><span class="lbl-ios">Join iOS waitlist</span></a>
   </div>
 
   <!-- JAVASCRIPT -->
@@ -998,6 +1035,24 @@
       document.querySelectorAll('.faq-answer.open').forEach(panel => { panel.style.maxHeight = panel.scrollHeight + 'px'; });
     });
 
+    // --- CTA click tracking + iOS routing ---
+    function track(name) {
+      try { if (typeof gtag === 'function') gtag('event', name); } catch (e) {}
+    }
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-track]');
+      if (!el) return;
+      // Secondary app CTAs become the iOS waitlist link on iPhone/iPad
+      if (el.classList.contains('app-cta') && document.documentElement.dataset.platform === 'ios') {
+        e.preventDefault();
+        closeMobileMenu();
+        track('ios_waitlist_open');
+        openFormModal();
+        return;
+      }
+      track(el.dataset.track);
+    });
+
     // --- Google Form Modal ---
     const formModal = document.getElementById('formModal');
     const formIframe = document.getElementById('formIframe');
@@ -1033,7 +1088,7 @@
     });
 
     // Notices use the English app/portal legal copy, with a website waitlist note.
-    const appNotices = {"privacy": {"title": "Privacy notice", "intro": "Ganji is a personal finance app made by Zenity LMT in Kenya. This notice explains, in plain language, what information Ganji uses, where it goes and the choices you have.", "updated": "Last updated: 14 October 2026", "sections": [["Website waitlist", "Joining the waitlist opens a Google Form. The contact details you submit are collected through Google Forms for Ganji early-access updates. Review the form before submitting. For questions or removal requests, contact support@ganjiapp.com The app data practices below are separate from waitlist signup."], ["What stays on your phone", "Your financial records (profile, assessment answers, budgets, expenses, loans, debts, assets, goals, emergency savings plan, coverage records, asset cash movements and recorded valuations) and chat history are stored on this device. Optional reminders use generic text and are scheduled on this device. Sharing a Fedha card opens the share sheet with your score, pillar scores, date and educational disclaimer. Optional AI coaching shares the information described below. Cloud backup and financial-record sync are not implemented."], ["M-Pesa messages (Android)", "If you turn on M-Pesa import, Ganji reads the M-Pesa messages in your phone's inbox to list your transactions. The messages are read on your phone and never uploaded. You can turn import off at any time in Settings, or remove the SMS permission in your phone's settings. iPhones don't let apps read messages, so on iPhone Ganji shows example transactions instead."], ["AI coach", "Optional AI coaching sends your question, recent chat and, unless AI Profiling is off, aggregate financial context through Ganji to OpenRouter and its model provider. Raw SMS, transaction codes, phone numbers and user-defined labels are excluded from that context. These services may be outside Kenya. Ganji keeps account-wide lifetime Free usage, monthly Premium usage and request fingerprints. Replies are cached for retry recovery for up to 30 days, then cleared during housekeeping. Anything typed in chat is sent as written; avoid personal details. Deleting local chat does not reset server usage."], ["Accounts and Premium payments", "Google sign-in uses Google and Firebase Authentication to verify your account. Firebase processes your Google identity, basic profile information and authentication records. Ganji stores your verified email, Firebase project/user identifiers, secure session hashes, membership dates, payment receipts, lifetime Free AI usage and monthly Premium AI usage on its server. Pesapal processes checkout and receives your billing email. Card details are entered on Pesapal checkout and are not stored by Ganji. Signing in on another device restores membership, not local financial records. Manage, export or delete your cloud account from Ganji Premium. Google-linked deletion requires a fresh Google sign-in, removes the Firebase sign-in identity, revokes Ganji sessions and clears cached AI replies; minimal identity tombstones, receipt and usage records remain for payment recovery and quota accounting. Deleting local data does not cancel paid access or reset quotas."], ["Crash reports", "When crash reporting is configured and enabled, technical error details are sent to Sentry to help fix bugs. Ganji disables default personal-data collection and console-log breadcrumbs, but error messages can still contain information involved in a failure. You can turn crash reporting off in Settings."], ["Usage analytics", "Usage analytics are off unless you choose them in Welcome or Settings. When enabled and configured, Ganji tells Mixpanel which screens you open and which features you use (for example, that a budget was created), without amounts, names, phone numbers or messages. Turning analytics off stops this and clears the anonymous identifier."], ["Your rights", "Under Kenya's Data Protection Act you can: see and copy your data (Settings > Download My Data); correct it (edit your name, or Update my answers); delete it (Settings > Delete my data); object to processing (turn off AI Profiling, usage analytics or crash reports); and withdraw your consent at any time. You can also complain to the Office of the Data Protection Commissioner (ODPC)."], ["Children", "Ganji is for adults aged 18 and over."], ["Contact and changes", "Questions about privacy: support@ganjiapp.com If this notice changes, Ganji will show the new version in the app."]]}, "terms": {"title": "Terms of use", "intro": "By using Ganji you agree to these terms. Please read them together with the Privacy notice.", "updated": "Last updated: 14 October 2026", "sections": [["Education, not advice", "Ganji helps you understand and plan your money. It gives general financial education only. It is not a licensed financial adviser, and nothing in the app, including the AI coach, is financial, investment, tax or legal advice. Check important decisions with a qualified professional."], ["Fedha Health", "The Fedha Health Index is an educational financial wellness planning tool only. It is not a credit score, CRB report, or regulated financial rating. It has no effect on your creditworthiness and is not used by any lender, insurer, or financial institution."], ["Loans and debts", "Loan information shown is user-entered for educational tracking only. Ganji is not a lender or credit reference bureau."], ["AI coach", "AI answers can be wrong or incomplete. Verify important decisions. Free includes 3 successful messages per verified account for its lifetime, with no reset. Active Premium includes 100 total messages per calendar month, including Free messages used in that month. Premium messages do not consume the lifetime Free allowance; unused Free messages remain after expiry. Failed replies do not consume an allowance. Clearing chat, renewing or reinstalling does not reset usage."], ["Premium access and renewal", "Free allows 3 saved holdings, 3 saved goals separately and 3 saved budgets in total. Premium allows unlimited holdings, goals and budgets while active, full Fedha Health and copying custom budgets to next month. All displayed payment periods include the same Premium features. You pay the displayed total upfront through Pesapal; renewal is manual, with no automatic charges. Access starts after payment is verified; early renewal extends your existing period. Only Premium AI usage resets by calendar month in Kenya time, separately from paid access dates. Free AI usage never resets. Expiry keeps existing financial records available for viewing, editing, deletion and export but limits new additions and Premium features. Contact support for failed, duplicate or disputed payments and refund requests; refunds are subject to review and are not automatic."], ["Your information", "You are responsible for the accuracy of what you enter. Keep your phone secure, for example with PIN lock in Settings. Your records live only on your phone, so losing or resetting it without a copy (Download My Data) loses them."], ["Changes and availability", "Features may change. The AI coach needs an internet connection and may sometimes be unavailable."], ["Contact", "Questions about these terms: support@ganjiapp.com"]]}, "ai": {"title": "AI and Fedha disclaimer", "intro": "Ganji helps you understand and plan your money. It gives general financial education only. It is not a licensed financial adviser, and nothing in the app, including the AI coach, is financial, investment, tax or legal advice. Check important decisions with a qualified professional.", "sections": [["AI coaching", "AI answers can be wrong or incomplete. Verify important decisions. Free includes 3 successful messages per verified account for its lifetime, with no reset. Active Premium includes 100 total messages per calendar month, including Free messages used in that month. Premium messages do not consume the lifetime Free allowance; unused Free messages remain after expiry. Failed replies do not consume an allowance. Clearing chat, renewing or reinstalling does not reset usage."], ["Fedha Health", "The Fedha Health Index is an educational financial wellness planning tool only. It is not a credit score, CRB report, or regulated financial rating. It has no effect on your creditworthiness and is not used by any lender, insurer, or financial institution."]]}};
+    const appNotices = {"privacy": {"title": "Privacy notice", "intro": "Ganji is a personal finance app made by Zenity LMT in Kenya. This notice explains, in plain language, what information Ganji uses, where it goes and the choices you have.", "updated": "Last updated: 14 October 2026", "sections": [["Website waitlist", "Joining the iOS waitlist opens a Google Form. The contact details you submit are collected through Google Forms for Ganji early-access updates. Review the form before submitting. For questions or removal requests, contact support@ganjiapp.com The app data practices below are separate from waitlist signup."], ["What stays on your phone", "Your financial records (profile, assessment answers, budgets, expenses, loans, debts, assets, goals, emergency savings plan, coverage records, asset cash movements and recorded valuations) and chat history are stored on this device. Optional reminders use generic text and are scheduled on this device. Sharing a Fedha card opens the share sheet with your score, pillar scores, date and educational disclaimer. Optional AI coaching shares the information described below. Cloud backup and financial-record sync are not implemented."], ["M-Pesa messages (Android)", "If you turn on M-Pesa import, Ganji reads the M-Pesa messages in your phone's inbox to list your transactions. The messages are read on your phone and never uploaded. You can turn import off at any time in Settings, or remove the SMS permission in your phone's settings. iPhones don't let apps read messages, so on iPhone Ganji shows example transactions instead."], ["AI coach", "Optional AI coaching sends your question, recent chat and, unless AI Profiling is off, aggregate financial context through Ganji to OpenRouter and its model provider. Raw SMS, transaction codes, phone numbers and user-defined labels are excluded from that context. These services may be outside Kenya. Ganji keeps account-wide lifetime Free usage, monthly Premium usage and request fingerprints. Replies are cached for retry recovery for up to 30 days, then cleared during housekeeping. Anything typed in chat is sent as written; avoid personal details. Deleting local chat does not reset server usage."], ["Accounts and Premium payments", "Google sign-in uses Google and Firebase Authentication to verify your account. Firebase processes your Google identity, basic profile information and authentication records. Ganji stores your verified email, Firebase project/user identifiers, secure session hashes, membership dates, payment receipts, lifetime Free AI usage and monthly Premium AI usage on its server. Pesapal processes checkout and receives your billing email. Card details are entered on Pesapal checkout and are not stored by Ganji. Signing in on another device restores membership, not local financial records. Manage, export or delete your cloud account from Ganji Premium. Google-linked deletion requires a fresh Google sign-in, removes the Firebase sign-in identity, revokes Ganji sessions and clears cached AI replies; minimal identity tombstones, receipt and usage records remain for payment recovery and quota accounting. Deleting local data does not cancel paid access or reset quotas."], ["Crash reports", "When crash reporting is configured and enabled, technical error details are sent to Sentry to help fix bugs. Ganji disables default personal-data collection and console-log breadcrumbs, but error messages can still contain information involved in a failure. You can turn crash reporting off in Settings."], ["Usage analytics", "Usage analytics are off unless you choose them in Welcome or Settings. When enabled and configured, Ganji tells Mixpanel which screens you open and which features you use (for example, that a budget was created), without amounts, names, phone numbers or messages. Turning analytics off stops this and clears the anonymous identifier."], ["Your rights", "Under Kenya's Data Protection Act you can: see and copy your data (Settings > Download My Data); correct it (edit your name, or Update my answers); delete it (Settings > Delete my data); object to processing (turn off AI Profiling, usage analytics or crash reports); and withdraw your consent at any time. You can also complain to the Office of the Data Protection Commissioner (ODPC)."], ["Children", "Ganji is for adults aged 18 and over."], ["Contact and changes", "Questions about privacy: support@ganjiapp.com If this notice changes, Ganji will show the new version in the app."]]}, "terms": {"title": "Terms of use", "intro": "By using Ganji you agree to these terms. Please read them together with the Privacy notice.", "updated": "Last updated: 14 October 2026", "sections": [["Education, not advice", "Ganji helps you understand and plan your money. It gives general financial education only. It is not a licensed financial adviser, and nothing in the app, including the AI coach, is financial, investment, tax or legal advice. Check important decisions with a qualified professional."], ["Fedha Health", "The Fedha Health Index is an educational financial wellness planning tool only. It is not a credit score, CRB report, or regulated financial rating. It has no effect on your creditworthiness and is not used by any lender, insurer, or financial institution."], ["Loans and debts", "Loan information shown is user-entered for educational tracking only. Ganji is not a lender or credit reference bureau."], ["AI coach", "AI answers can be wrong or incomplete. Verify important decisions. Free includes 3 successful messages per verified account for its lifetime, with no reset. Active Premium includes 100 total messages per calendar month, including Free messages used in that month. Premium messages do not consume the lifetime Free allowance; unused Free messages remain after expiry. Failed replies do not consume an allowance. Clearing chat, renewing or reinstalling does not reset usage."], ["Premium access and renewal", "Free allows 3 saved holdings, 3 saved goals separately and 3 saved budgets in total. Premium allows unlimited holdings, goals and budgets while active, full Fedha Health and copying custom budgets to next month. All displayed payment periods include the same Premium features. You pay the displayed total upfront through Pesapal; renewal is manual, with no automatic charges. Access starts after payment is verified; early renewal extends your existing period. Only Premium AI usage resets by calendar month in Kenya time, separately from paid access dates. Free AI usage never resets. Expiry keeps existing financial records available for viewing, editing, deletion and export but limits new additions and Premium features. Contact support for failed, duplicate or disputed payments and refund requests; refunds are subject to review and are not automatic."], ["Your information", "You are responsible for the accuracy of what you enter. Keep your phone secure, for example with PIN lock in Settings. Your records live only on your phone, so losing or resetting it without a copy (Download My Data) loses them."], ["Changes and availability", "Features may change. The AI coach needs an internet connection and may sometimes be unavailable."], ["Contact", "Questions about these terms: support@ganjiapp.com"]]}, "ai": {"title": "AI and Fedha disclaimer", "intro": "Ganji helps you understand and plan your money. It gives general financial education only. It is not a licensed financial adviser, and nothing in the app, including the AI coach, is financial, investment, tax or legal advice. Check important decisions with a qualified professional.", "sections": [["AI coaching", "AI answers can be wrong or incomplete. Verify important decisions. Free includes 3 successful messages per verified account for its lifetime, with no reset. Active Premium includes 100 total messages per calendar month, including Free messages used in that month. Premium messages do not consume the lifetime Free allowance; unused Free messages remain after expiry. Failed replies do not consume an allowance. Clearing chat, renewing or reinstalling does not reset usage."], ["Fedha Health", "The Fedha Health Index is an educational financial wellness planning tool only. It is not a credit score, CRB report, or regulated financial rating. It has no effect on your creditworthiness and is not used by any lender, insurer, or financial institution."]]}};
     const infoDialog = document.getElementById('infoDialog');
     function openInfoModal(key) {
       const notice = appNotices[key];

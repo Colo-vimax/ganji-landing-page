@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="53" viewBox="0 0 180 53" role="img" aria-label="Get it on Google Play">
+  <!-- PLACEHOLDER: replace this file with the official "Get it on Google Play" badge
+       from https://play.google.com/intl/en_us/badges/ (keep the filename, or update the
+       <img src> in index.html if you use a PNG). -->
+  <rect x="0.5" y="0.5" width="179" height="52" rx="7" fill="#000" stroke="#A6A6A6"/>
+  <path d="M17 12l17 14.5L17 41z" fill="#fff"/>
+  <text x="46" y="21" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#fff" letter-spacing="0.6">GET IT ON</text>
+  <text x="46" y="40" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#fff">Google Play</text>
+</svg>
